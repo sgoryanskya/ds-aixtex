@@ -1,0 +1,12 @@
+/* АИТЕХ UI 3.0: поведение элементов, без зависимостей. AXUI(корень) */
+window.AXUI=(root=document)=>{const q=s=>[...root.querySelectorAll(s)];
+ q('.ax-seg,.ax-chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!g.contains(b))return;if(g.dataset.multi!==undefined)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');else [...g.querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+ q('.ax-tabs').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)[...g.children].forEach(x=>x.setAttribute('aria-selected',x===b))}));
+ q('.ax-rg').forEach(r=>{const f=()=>{r.style.setProperty('--v',(r.value-r.min)/(r.max-r.min)*100+'%');const o=r.closest('.ax-f')?.querySelector('output');if(o)o.textContent=r.value+(r.dataset.u||'')};r.addEventListener('input',f);f()});
+ q('.ax-num-in').forEach(n=>{const i=n.querySelector('input');[...n.querySelectorAll('button')].forEach((b,k)=>b.addEventListener('click',()=>{i.value=Math.max(+i.min||0,Math.min(+i.max||9999,+i.value+(k?1:-1)*(+i.step||1)));i.dispatchEvent(new Event('input',{bubbles:true}))}))});
+ q('.ax-otp').forEach(o=>{const I=[...o.querySelectorAll('input')];I.forEach((x,k)=>{x.addEventListener('input',()=>{x.value=x.value.replace(/\D/g,'').slice(-1);if(x.value&&I[k+1])I[k+1].focus()});x.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!x.value&&I[k-1])I[k-1].focus()})})});
+ q('textarea[maxlength]').forEach(t=>{const o=t.closest('.ax-f')?.querySelector('output');const f=()=>o&&(o.textContent=`${t.value.length} из ${t.maxLength}`);t.addEventListener('input',f);f()});
+ q('.ax-pg').forEach(p=>p.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&/\d/.test(b.textContent))[...p.children].forEach(x=>x===b?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'))}));
+ q('[data-dlg]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.dlg).showModal()));q('.ax-dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
+ q('[data-busy]').forEach(b=>b.addEventListener('click',()=>{const t=b.textContent;b.setAttribute('aria-busy',true);b.textContent='Сохраняю';setTimeout(()=>{b.removeAttribute('aria-busy');b.textContent='Сохранено';setTimeout(()=>b.textContent=t,1200)},1300)}))};
+document.addEventListener('click',e=>document.querySelectorAll('.ax-menu[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.ax-pop button'))d.removeAttribute('open')}));
