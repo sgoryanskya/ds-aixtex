@@ -3,6 +3,7 @@
 Geologica, Inter Tight: SIL Open Font License 1.1 (тексты в aitech-kit.zip, папка fonts)
 Лица персон вымышленные, построены на модели ICT-FaceKit (MIT) и MakeHuman base mesh (CC0)
 html-to-image (MIT) и иконки Lucide (ISC) встроены в index.html
+Озвучка ролика: синтез Supertonic 3 (модель под лицензией OpenRAIL-M)
 
 === ICT-FaceKit ===
 MIT License
